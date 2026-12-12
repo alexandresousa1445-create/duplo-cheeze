@@ -1,0 +1,9 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { ArrowUpRight } from 'lucide-react';
+import { SiteShell } from '@/components/site/site-shell';
+import { PageHeading } from '@/components/site/page-heading';
+import { Reveal } from '@/components/site/reveal';
+import { Button } from '@/components/ui/button';
+import { business, photos, pageHead } from '@/lib/business';
+export const Route = createFileRoute('/sobre')({ head: () => pageHead('Sobre nós', 'Conheça o Duplo Cheeze - Laranjeiro, restaurante na Avenida 23 de Julho, em Almada. Visite o espaço e descubra o menu.'), component: About });
+function About() { return <SiteShell><PageHeading eyebrow="Duplo Cheeze - Laranjeiro" title={<>UM LUGAR.<br /><em>MUITOS ENCONTROS.</em></>}>O nosso endereço é no Laranjeiro. A tua próxima visita pode ser hoje.</PageHeading><section className="section about-preview"><Reveal><img src={photos[1]?.url} alt={photos[1]?.alt} width="1200" height="900" /><p className="photo-credit">Google Maps · autorização de publicação [A CONFIRMAR]</p></Reveal><Reveal><div className="eyebrow">À tua mesa</div><h2>O DUPLO CHEEZE,<br />AQUI AO LADO.</h2><p className="body-copy">Encontras-nos na {business.address}, no Laranjeiro, Almada. O menu publicado reúne hambúrgueres e especialidades, de Double Cheese a Biryani.</p><p className="body-copy mt-4">Uma refeição a dois, um encontro com amigos ou uma pausa no teu dia. Passa por aqui e conhece-nos.</p><Button className="mt-6" variant="brand" asChild><a href={business.directions} target="_blank" rel="noreferrer">Visitar o restaurante<ArrowUpRight /></a></Button></Reveal></section><section className="section border-t border-border"><div className="confirmation"><h3>A nossa história [A CONFIRMAR]</h3><p>História do restaurante, data de abertura, valores, equipa e logótipo oficial a validar com o proprietário antes da publicação.</p></div></section></SiteShell>; }

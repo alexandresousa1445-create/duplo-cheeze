@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep business details, menu source entries and Lisbon-time opening calculations in the browser-safe business module; shared data prevents page discrepancies.
+- Use individual TanStack routes for public content and a shared site shell; each content route owns its metadata.
+- Store public enquiries through a validated server function with service-only table access, then notify the project owner; visitors must never read submitted messages.
+- Load Google Maps only after an explicit visitor action with the managed browser key and callback; preserve privacy and avoid loading Maps during initial render.
+- Use semantic global styles, shared Button variants and intersection-based reveals with reduced-motion fallbacks; preserve the restaurant identity and accessible interaction.

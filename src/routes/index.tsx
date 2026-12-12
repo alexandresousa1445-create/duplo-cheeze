@@ -1,23 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowUpRight, ArrowDown, MapPin, Phone, Star, Utensils } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { SiteShell, OpenStatus } from '@/components/site/site-shell';
+import { Reveal } from '@/components/site/reveal';
+import { Gallery } from '@/components/site/gallery';
+import { LocationMap } from '@/components/site/location';
+import { business, photos, pageHead } from '@/lib/business';
+export const Route = createFileRoute('/')({
+ head: () => ({ ...pageHead('Restaurante no Laranjeiro', 'Duplo Cheeze - Laranjeiro. Conheça o menu, encontre-nos na Av. 23 de Julho 363A e ligue 920 279 110. Avaliação Google 5,0/5.'), scripts: [{ type: 'application/ld+json', children: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Restaurant', name: business.name, telephone: business.phone, address: { '@type': 'PostalAddress', streetAddress: business.address, postalCode: '2810-291', addressLocality: 'Laranjeiro', addressCountry: 'PT' }, geo: { '@type': 'GeoCoordinates', latitude: business.lat, longitude: business.lng }, hasMap: business.maps, openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], opens: '10:00', closes: '22:00' }, { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Sunday', opens: '16:30', closes: '22:00' }], aggregateRating: { '@type': 'AggregateRating', ratingValue: '5.0', reviewCount: 12 } }) }] }),
+ component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+function Stars() { return <span className="stars" aria-label="5 estrelas">{[1,2,3,4,5].map(s => <Star key={s} />)}</span>; }
+function Home() { return <SiteShell>
+ <section className="hero"><img className="hero-photo" src={photos[0]?.url} alt={photos[0]?.alt} fetchPriority="high" width="1200" height="900" /><div className="hero-content"><div className="eyebrow">Restaurante · Laranjeiro, Almada</div><h1><span>DUPLO CHEEZE.</span><span>DUPLO</span><span>APETITE.</span></h1><p className="hero-description">O teu próximo encontro à mesa.<br />Mesmo aqui, no Laranjeiro.</p><div className="hero-actions"><Button variant="hero" asChild><Link to="/menu">Explorar o menu<ArrowUpRight /></Link></Button><Button variant="heroOutline" asChild><a href={business.directions} target="_blank" rel="noreferrer"><MapPin />Como chegar</a></Button></div></div><div className="hero-stamp"><span>Google</span><strong>5,0 ★</strong><span>12 avaliações</span></div><div className="hero-bottom"><OpenStatus /><span className="hero-credit">Fotografia: ficha Google Maps<br />Direitos de publicação [A CONFIRMAR]</span><ArrowDown size={18} className="hidden md:block" /></div></section>
+ <div className="trust-band"><div><span className="trust-rating">5,0</span><Stars /><span>12 avaliações no Google</span></div><span className="trust-divider" /><div><MapPin size={18} />No coração do Laranjeiro</div><span className="trust-divider" /><div><Utensils size={18} />O teu lugar à mesa</div><a href={business.maps} target="_blank" rel="noreferrer">Conhecer no Google<ArrowUpRight size={17} /></a></div>
+ <section className="section"><Reveal><div className="section-heading"><div><div className="eyebrow">Há sempre uma boa escolha</div><h2>O QUE TE<br />ABRE O APETITE?</h2></div><Link className="text-link" to="/menu">Descobrir o menu<ArrowUpRight /></Link></div></Reveal><div className="highlights"><Reveal><img className="highlight-image" src={photos[0]?.url} alt={photos[0]?.alt} loading="lazy" width="1200" height="900" /></Reveal><Reveal className="menu-highlight"><span className="number">01 / HAMBÚRGUERES</span><h3>À grande. E com queijo.</h3><p>Do Cheese Burger ao Double Cheese. Escolhe o teu próximo favorito.</p><Link className="text-link" to="/menu">Ver hambúrgueres<ArrowUpRight /></Link></Reveal><Reveal className="menu-highlight"><span className="number">02 / ESPECIALIDADES</span><h3>Mais para descobrir.</h3><p>Tikka Masala, Butter Chicken, Biryani e Kebab. Diferentes sabores, a mesma mesa.</p><Link className="text-link" to="/menu">Ver especialidades<ArrowUpRight /></Link></Reveal></div></section>
+ <div className="editorial-band" aria-hidden="true">BOM APETITE <span>✳</span> BOA COMPANHIA <span>✳</span> DUPLO CHEEZE <span>✳</span> BOM APETITE</div>
+ <section className="section about-preview"><Reveal><img src={photos[1]?.url} alt={photos[1]?.alt} width="1200" height="900" loading="lazy" /><p className="photo-credit">Fotografia do espaço · Google Maps · publicação [A CONFIRMAR]</p></Reveal><Reveal><div className="eyebrow">O nosso lugar</div><h2>PERTO DE TI.<br />À TUA MESA.</h2><p className="body-copy">Na Avenida 23 de Julho, no Laranjeiro, encontras o Duplo Cheeze. Um ponto de encontro para uma refeição e um bom momento em companhia.</p><Link className="text-link" to="/sobre">Conhecer o Duplo Cheeze<ArrowUpRight /></Link></Reveal></section>
+ <section className="section border-t border-border"><Reveal><div className="section-heading"><div><div className="eyebrow">Um olhar por aqui</div><h2>ANTES DA<br />PRIMEIRA DENTADA.</h2></div><Link className="text-link" to="/galeria">Ver galeria<ArrowUpRight /></Link></div><Gallery /></Reveal></section>
+ <section className="review-band"><Reveal><div className="review-score"><strong>5,0</strong><div><Stars /><h3>A confiança de quem nos visita.</h3><p>12 avaliações na ficha Google Maps.</p></div></div></Reveal><Button variant="heroOutline" asChild><a href={business.maps} target="_blank" rel="noreferrer">Ler avaliações no Google<ArrowUpRight /></a></Button></section>
+ <section className="section location-layout"><Reveal className="location-details"><div className="eyebrow">Estamos mesmo aqui</div><h2>O DESTINO?<br />LARANJEIRO.</h2><address>{business.address}<br />{business.locality}</address><div className="hours"><div><span>Segunda a sábado</span><strong>10:00 — 22:00</strong></div><div><span>Domingo</span><strong>16:30 — 22:00</strong></div></div><Button variant="brand" asChild><a href={business.directions} target="_blank" rel="noreferrer">Como chegar<ArrowUpRight /></a></Button></Reveal><Reveal><LocationMap /></Reveal></section>
+ <section className="cta-band"><div><h2>FICOU ALGUMA PERGUNTA?</h2><p>Estamos à distância de uma chamada.</p></div><Button variant="brand" asChild><a href={`tel:${business.phone}`}><Phone />{business.displayPhone}<ArrowUpRight /></a></Button></section>
+ </SiteShell>; }
