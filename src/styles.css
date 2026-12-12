@@ -223,3 +223,19 @@ html { scroll-behavior:smooth; }
 @media(prefers-reduced-motion:reduce) {
  .editorial-band-track { animation:none; }
 }
+
+
+/* Barra amarela de contactos com movimento contínuo acima da hero */
+.hero-contactbar { display:block; overflow:hidden; white-space:nowrap; padding:0; }
+.hero-contactbar-track { display:flex; width:max-content; align-items:center; will-change:transform; animation:hero-contactbar-marquee 26s linear infinite; }
+.hero-contactbar-item { display:flex; flex:none; align-items:center; gap:30px; padding:8px clamp(28px,5.4vw,82px); }
+.hero-contactbar-item>span,.hero-contactbar-item>a { display:flex; flex:none; align-items:center; gap:9px; color:inherit; }
+.hero-contactbar:hover .hero-contactbar-track { animation-play-state:paused; }
+@keyframes hero-contactbar-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media(max-width:700px) {
+ .hero-contactbar-item { gap:22px; padding:7px 24px; font-size:10px; }
+ .hero-contactbar-item>span:last-child { display:flex; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-contactbar-track { animation:none; }
+}
