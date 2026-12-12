@@ -176,3 +176,33 @@ html { scroll-behavior:smooth; }
  html { scroll-behavior:auto; }
  .site-header,.desktop-nav a,.mobile-nav a,.text-link,.menu-item,.btn-brand,.btn-hero,.btn-hero-outline { transition:none!important; }
 }
+
+
+/* Rodapé editorial responsivo, com entrada ao scroll e atalhos de contacto */
+.site-footer { position:relative; width:100%; overflow:hidden; }
+.footer-inner { width:100%; max-width:1440px; margin:0 auto; }
+.footer-top { padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,.14); }
+.footer-top .brand { width:auto; min-width:190px; }
+.footer-details { align-items:center; row-gap:18px; }
+.footer-details a,.footer-bottom a { color:inherit; transition:color .22s ease,transform .22s ease; }
+.footer-details a:hover,.footer-bottom a:hover { color:var(--cheese); transform:translateY(-2px); }
+.footer-bottom { align-items:center; flex-wrap:wrap; }
+.footer-bottom>div { display:flex; flex-wrap:wrap; align-items:center; gap:22px; }
+.footer-bottom a { display:inline-flex; align-items:center; gap:6px; }
+.footer-inner.reveal-ready { opacity:0; transform:translateY(18px); }
+.footer-inner.revealed { opacity:1; transform:none; }
+@media(max-width:700px) {
+ .site-footer { padding:42px 6% 34px; }
+ .footer-top { align-items:flex-start; flex-direction:column; gap:22px; }
+ .footer-top .brand { min-width:0; }
+ .footer-top p { font-size:27px; }
+ .footer-top>a:last-child { width:100%; }
+ .footer-top .btn-hero { width:100%; justify-content:center; }
+ .footer-details { margin-top:26px; gap:18px; }
+ .footer-bottom { align-items:flex-start; gap:16px; }
+ .footer-bottom>div { flex-direction:column; align-items:flex-start; gap:12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .footer-details a,.footer-bottom a { transition:none!important; }
+ .footer-inner.reveal-ready { opacity:1; transform:none; }
+}
