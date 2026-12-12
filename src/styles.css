@@ -208,16 +208,18 @@ html { scroll-behavior:smooth; }
 }
 
 
-/* Faixa-marquee animada no rodapé */
-.site-footer { padding-bottom:0; }
-.footer-marquee { width:calc(100% + 10%); margin:54px -5% 0; overflow:hidden; background:#171513; color:#f6b20b; white-space:nowrap; }
-.footer-marquee-track { display:flex; width:max-content; will-change:transform; animation:footer-marquee-scroll 18s linear infinite!important; }
-.footer-marquee-track span { display:flex; flex:none; align-items:center; gap:clamp(28px,4vw,60px); padding:22px clamp(28px,4vw,60px); font-family:var(--font-display); font-size:clamp(30px,3.2vw,52px); line-height:1; font-weight:800; }
-.footer-marquee-track b { color:#f6b20b; font-size:1.05em; font-weight:400; }
-.footer-marquee:hover .footer-marquee-track { animation-play-state:paused; }
-@keyframes footer-marquee-scroll { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+
+
+/* Faixa editorial animada — posição original na página inicial */
+.editorial-band { display:block; overflow:hidden; padding:0; }
+.editorial-band-track { display:flex; width:max-content; will-change:transform; animation:editorial-marquee 20s linear infinite; }
+.editorial-band-track span { display:flex; flex:none; align-items:center; gap:clamp(28px,4vw,60px); padding:25px clamp(28px,4vw,60px); font-family:var(--font-display); font-size:clamp(32px,3.2vw,52px); line-height:1; font-weight:800; }
+.editorial-band-track b { color:var(--cheese); font-size:1.05em; font-weight:400; }
+.editorial-band:hover .editorial-band-track { animation-play-state:paused; }
+@keyframes editorial-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
 @media(max-width:700px) {
- .footer-marquee { width:calc(100% + 12%); margin:38px -6% 0; }
- .footer-marquee-track span { padding:18px 26px; gap:26px; font-size:32px; }
+ .editorial-band-track span { padding:19px 26px; gap:26px; font-size:30px; }
 }
-/* A faixa mantém o movimento porque a animação foi pedida explicitamente. */
+@media(prefers-reduced-motion:reduce) {
+ .editorial-band-track { animation:none; }
+}
